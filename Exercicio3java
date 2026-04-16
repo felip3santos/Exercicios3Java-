@@ -1,0 +1,453 @@
+/*- QUESTÃO 01: CLASSE COM CONSTRUTOR
+
+Crie uma classe chamada Produto com:
+
+· nome
+· preco
+
+Implemente um construtor para inicializar os atributos.
+Crie um objeto e exiba os dados.*/
+
+public class Produto {
+    private String nome;
+    private double preco;
+    
+    public Produto(String nome, double preco) {
+        this.nome = nome;
+        this.preco = preco;
+    }
+    
+    public void exibir() {
+        System.out.println("Produto: " + nome + " - R$ " + preco);
+    }
+    
+    public static void main(String[] args) {
+        Produto p = new Produto("Notebook", 2500.00);
+        p.exibir();
+    }
+}
+
+/*- QUESTÃO 02: USO DO THIS
+
+Crie uma classe Aluno com:
+
+· nome
+· idade
+
+Implemente um construtor utilizando this para diferenciar
+os atributos dos parâmetros.*/
+
+public class Aluno {
+    private String nome;
+    private int idade;
+    
+    public Aluno(String nome, int idade) {
+        this.nome = nome;  // this.nome é o atributo, nome é o parâmetro
+        this.idade = idade;
+    }
+    
+    public void exibir() {
+        System.out.println("Aluno: " + nome + ", Idade: " + idade);
+    }
+}
+
+/*- QUESTÃO 03: ENCAPSULAMENTO
+
+Crie uma classe Conta com:
+
+· titular
+· saldo (private)
+
+Implemente:
+
+· getter para saldo
+· setter que impeça saldo negativo*/
+
+public class Conta {
+    private String titular;
+    private double saldo;
+    
+    public Conta(String titular, double saldo) {
+        this.titular = titular;
+        this.saldo = saldo;
+    }
+    
+    public double getSaldo() {
+        return saldo;
+    }
+    
+    public void setSaldo(double saldo) {
+        if (saldo >= 0) {
+            this.saldo = saldo;
+        } else {
+            System.out.println("Saldo não pode ser negativo!");
+        }
+    }
+}
+
+/*- QUESTÃO 04: MÉTODO COM RETORNO
+
+Crie uma classe Calculadora com um método:
+
+int somar(int a, int b)
+
+O método deve retornar a soma dos valores.*/
+
+public class Calculadora {
+    public int somar(int a, int b) {
+        return a + b;
+    }
+    
+    public static void main(String[] args) {
+        Calculadora calc = new Calculadora();
+        int resultado = calc.somar(10, 20);
+        System.out.println("Soma: " + resultado);
+    }
+}
+
+/*- QUESTÃO 05: MÉTODO COM RETORNO (LÓGICO)
+
+Crie um método que receba uma idade e retorne:
+
+· true → se maior de idade
+· false → caso contrário*/
+
+public class Verificador {
+    public boolean isMaiorIdade(int idade) {
+        return idade >= 18;
+    }
+    
+    public static void main(String[] args) {
+        Verificador v = new Verificador();
+        System.out.println(v.isMaiorIdade(20)); // true
+        System.out.println(v.isMaiorIdade(15)); // false
+    }
+}
+
+/*- QUESTÃO 06: CONSTRUTOR + MÉTODO
+
+Crie uma classe Carro com:
+
+· marca
+· ano
+
+Construtor obrigatório.
+Método que retorna:
+"Carro: [marca] - [ano]"*/
+
+public class Carro {
+    private String marca;
+    private int ano;
+    
+    public Carro(String marca, int ano) {
+        this.marca = marca;
+        this.ano = ano;
+    }
+    
+    public String getDescricao() {
+        return "Carro: " + marca + " - " + ano;
+    }
+}
+
+/*- QUESTÃO 07: SOBRECARGA DE CONSTRUTOR
+
+Crie uma classe Pessoa com dois construtores:
+
+· um recebendo nome
+· outro recebendo nome e idade*/
+
+public class Pessoa {
+    private String nome;
+    private int idade;
+    
+    // Construtor 1: só nome
+    public Pessoa(String nome) {
+        this.nome = nome;
+        this.idade = 0;
+    }
+    
+    // Construtor 2: nome e idade
+    public Pessoa(String nome, int idade) {
+        this.nome = nome;
+        this.idade = idade;
+    }
+}
+
+/*- QUESTÃO 08: USO DE THIS()
+
+Crie uma classe Produto com dois construtores:
+
+· Produto(String nome)
+· Produto(String nome, double preco)
+
+Use this() para reutilizar código entre construtores.*/
+
+public class Produto {
+    private String nome;
+    private double preco;
+    
+    public Produto(String nome) {
+        this(nome, 0.0);  // chama o segundo construtor
+    }
+    
+    public Produto(String nome, double preco) {
+        this.nome = nome;
+        this.preco = preco;
+    }
+}
+
+/*- QUESTÃO 09: HERANÇA SIMPLES
+
+Crie:
+
+Classe Pessoa:
+
+· nome
+· idade
+
+Classe Aluno (herda de Pessoa):
+
+· matricula
+
+Exiba os dados de um aluno.*/
+
+class Pessoa {
+    protected String nome;
+    protected int idade;
+    
+    public Pessoa(String nome, int idade) {
+        this.nome = nome;
+        this.idade = idade;
+    }
+}
+
+class Aluno extends Pessoa {
+    private String matricula;
+    
+    public Aluno(String nome, int idade, String matricula) {
+        super(nome, idade);
+        this.matricula = matricula;
+    }
+    
+    public void exibir() {
+        System.out.println("Nome: " + nome + ", Idade: " + idade + ", Matrícula: " + matricula);
+    }
+}
+
+/*- QUESTÃO 10: HERANÇA + MÉTODO
+
+Crie:
+
+Classe Funcionario:
+
+· nome
+· salario
+
+Classe Gerente (herda de Funcionario):
+
+· bonus
+
+Crie método que retorna salário total (salario + bonus).*/
+
+class Funcionario {
+    protected String nome;
+    protected double salario;
+    
+    public Funcionario(String nome, double salario) {
+        this.nome = nome;
+        this.salario = salario;
+    }
+}
+
+class Gerente extends Funcionario {
+    private double bonus;
+    
+    public Gerente(String nome, double salario, double bonus) {
+        super(nome, salario);
+        this.bonus = bonus;
+    }
+    
+    public double salarioTotal() {
+        return salario + bonus;
+    }
+}
+
+/*- QUESTÃO 11: MÉTODO COM RETORNO (DESAFIO)
+
+Crie um método que receba um número e retorne:
+
+· "Par" ou "Ímpar"*/
+
+public class Numero {
+    public String verificarParImpar(int numero) {
+        if (numero % 2 == 0) {
+            return "Par";
+        } else {
+            return "Ímpar";
+        }
+    }
+}
+
+/*- QUESTÃO 12: ENCAPSULAMENTO AVANÇADO
+
+Crie uma classe Produto com:
+
+· preco (private)
+
+Regra:
+
+· preço só pode ser maior que 0
+· caso inválido, não alterar valor*/
+
+public class Produto {
+    private double preco;
+    
+    public void setPreco(double preco) {
+        if (preco > 0) {
+            this.preco = preco;
+        } else {
+            System.out.println("Preço inválido! Não foi alterado.");
+        }
+    }
+    
+    public double getPreco() {
+        return preco;
+    }
+}
+
+/*- QUESTÃO 13: HERANÇA + CONSTRUTOR
+
+Crie:
+
+Classe Veiculo:
+
+· marca
+
+Classe Carro:
+
+· modelo
+
+Utilize construtor com super para inicializar.*/
+
+class Veiculo {
+    protected String marca;
+    
+    public Veiculo(String marca) {
+        this.marca = marca;
+    }
+}
+
+class Carro extends Veiculo {
+    private String modelo;
+    
+    public Carro(String marca, String modelo) {
+        super(marca);  // chama construtor da classe pai
+        this.modelo = modelo;
+    }
+}
+
+/*- QUESTÃO 14: MÉTODO QUE RETORNA VALOR CALCULADO
+
+Crie uma classe Conta com:
+
+· saldo
+
+Crie método:
+double depositar(double valor)
+
+Que soma e retorna o novo saldo.*/
+
+public class Conta {
+    private double saldo;
+    
+    public double depositar(double valor) {
+        if (valor > 0) {
+            saldo += valor;
+        }
+        return saldo;
+    }
+}
+
+/*- QUESTÃO 15: SISTEMA COMPLETO (DESAFIO)
+
+Crie:
+
+Classe Produto:
+
+· nome
+· preco
+
+Métodos:
+
+· aumentarPreco(double valor)
+· getPreco()
+
+Regras:
+
+· usar encapsulamento
+· usar construtor*/
+
+public class Produto {
+    private String nome;
+    private double preco;
+    
+    public Produto(String nome, double preco) {
+        this.nome = nome;
+        this.preco = preco;
+    }
+    
+    public void aumentarPreco(double valor) {
+        if (valor > 0) {
+            preco += valor;
+        }
+    }
+    
+    public double getPreco() {
+        return preco;
+    }
+}
+
+/*- QUESTÃO 16: Explique com suas palavras o que é Programação Orientada a Objetos.*/
+
+É uma forma de programar onde o código é organizado em "objetos" que representam coisas do mundo real. Cada objeto tem características (atributos) e ações (métodos). Isso deixa o código mais organizado, reutilizável e fácil de entender.
+
+/*- QUESTÃO 17: Qual a diferença entre:
+a) Classe
+b) Objeto*/
+
+Classe é o molde, a definição. Objeto é a instância criada a partir desse molde. Exemplo: a classe Carro define o que um carro tem, mas o objeto meuFusca é um carro de verdade na memória.
+
+/*- QUESTÃO 18: O que é um construtor? Para que ele serve?*/
+
+Construtor é um método especial que roda automaticamente quando criamos um objeto com new. Ele serve para inicializar os atributos do objeto logo no momento da criação.
+
+/*- QUESTÃO 19: O que significa a palavra-chave this?*/
+
+this é uma referência para o próprio objeto. Serve para diferenciar um atributo da classe de um parâmetro com o mesmo nome, ou para chamar outro construtor da mesma classe com this().
+
+/*- QUESTÃO 20: O que é encapsulamento e por que ele é importante?*/
+
+Encapsulamento é esconder os detalhes internos de um objeto, deixando os atributos como private e criando métodos públicos para acessá-los. É importante para proteger os dados e evitar que sejam modificados de forma errada.
+
+/*- QUESTÃO 21: Qual a diferença entre:
+a) Método com retorno
+b) Método sem retorno (void)*/
+
+Método com retorno devolve um valor para quem o chamou (ex: int somar() retorna um número). Método void executa uma ação mas não devolve nada (ex: void exibir() só mostra algo na tela).
+
+/*- QUESTÃO 22: O que é herança em Java? Dê um exemplo prático.*/
+
+Herança é quando uma classe filha herda atributos e métodos da classe pai, usando extends. Exemplo: Cachorro extends Animal – o cachorro herda nome e idade da classe Animal, sem precisar reescrever.
+
+/*- QUESTÃO 23: O que acontece se não utilizarmos encapsulamento?*/
+
+Os atributos ficam públicos (public) e qualquer parte do programa pode alterá-los diretamente, sem controle. Isso pode gerar dados inconsistentes, como saldo negativo, idade inválida, e torna o código mais difícil de dar manutenção.
+
+/*- QUESTÃO 24: Para que serve o super em herança?*/
+
+super serve para acessar a classe pai. Usamos para chamar o construtor do pai (super(nome, idade)) ou para chamar um método do pai que foi sobrescrito (super.emitirSom()).
+
+/*- QUESTÃO 25: Por que métodos com retorno são importantes em um sistema?*/
+
+Métodos com retorno permitem que um valor calculado seja reaproveitado em outras partes do sistema. Em vez de só mostrar na tela, o método devolve o valor para ser usado em cálculos, decisões ou armazenamento. Isso deixa o sistema mais flexível e funcional.
+Métodos com retorno permitem que um valor calculado seja reaproveitado em outras partes do sistema. Em vez de só mostrar na tela, o método devolve o valor para ser usado em cálculos, decisões ou armazenamento. Isso deixa o sistema mais flexível e funcional.
